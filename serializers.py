@@ -633,8 +633,8 @@ class RecordsSerializer(serializers.ModelSerializer):
 
 				# 7) Umeå
 				if archive_org == "Umeå":
-					if number_part:
-						letter_part = ""
+					#if number_part:
+					#	letter_part = ""
 
 					i = 0
 					while i < len(one) and not one[i].isdigit():
@@ -645,9 +645,16 @@ class RecordsSerializer(serializers.ModelSerializer):
 						m = re.match(r"\d+", numeric_part)
 						if m:
 							numeric_id = int(m.group(0))
-							prefix = "FFÖN" if numeric_id < 1166 else "DAUM"
+							if numeric_id < 1166:
+								prefix = "FFÖN"
+								# All with letterpart DAUM (Or only all audio?)
+								if letter_part is not "":
+									prefix = "DAUM"
+							else:
+								prefix = "DAUM"
 
-				# 8) Uppsala
+
+							# 8) Uppsala
 				if archive_org == "Uppsala":
 					prefix = "ULMA"
 
